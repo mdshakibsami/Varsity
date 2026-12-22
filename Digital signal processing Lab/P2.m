@@ -1,45 +1,47 @@
+%{
+Problem 2: Signal Operations
+Given x[n]={1,2,3,4}:
+    •   Perform time shifting, scaling, and reversal
+    •   Plot all results
+    •   Verify mathematically.
+%}
+
 clc;
 clear;
 close all;
 
+% Original signal
 x = [1 2 3 4];
-n = 0:length(x)-1;
+n = 0:3;
 
-% Scaling
-x_scale = 2 * x;
+% Time delay
+n_delay = n + 1;
 
-% Right shift (x[n-2])
-n_right = n + 2;
-x_right = x;
+% Time advance
+n_advance = n - 1;
 
-% Left shift (x[n+2])
-n_left = n - 2;
-x_left = x;
-
-% Reverse
+% Time reversal
 x_rev = fliplr(x);
 n_rev = -fliplr(n);
 
-figure('Color','w','Position',[10 5 1000 800]);
+figure;
 
-subplot(5,1,1);
-stem(n,x,'filled','LineWidth',1.3);
-title('Original x[n]'); grid on; ylim([0 9]);
+subplot(4,1,1)
+stem(n, x, 'filled')
+title('Original Signal')
+grid on
 
-subplot(5,1,2);
-stem(n,x_scale,'filled','LineWidth',1.3);
-title('Scaled 2x[n]'); grid on; ylim([0 9]);
+subplot(4,1,2)
+stem(n_delay, x, 'filled')
+title('Time Delay')
+grid on
 
-subplot(5,1,3);
-stem(n_right,x_right,'filled','LineWidth',1.3);
-title('Right Shift x[n-2]'); grid on; ylim([0 9]);
+subplot(4,1,3)
+stem(n_advance, x, 'filled')
+title('Time Advance')
+grid on
 
-subplot(5,1,4);
-stem(n_left,x_left,'filled','LineWidth',1.3);
-title('Left Shift x[n+2]'); grid on; ylim([0 9]);
-
-subplot(5,1,5);
-stem(n_rev,x_rev,'filled','LineWidth',1.3);
-title('Reversed x[-n]'); grid on; ylim([0 9]);
-
-sgtitle('Signal Operations','FontWeight','bold');
+subplot(4,1,4)
+stem(n_rev, x_rev, 'filled')
+title('Time Reversal')
+grid on

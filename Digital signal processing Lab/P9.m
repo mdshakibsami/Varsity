@@ -1,44 +1,43 @@
+%{
+Problem 9: Effect of Bit Resolution
+    •   Quantize signal using 2, 4, 8 bits
+    •   Compare signal quality and error
+%}
+
 clc;
 clear;
 close all;
 
-% Original signal 
+% Original signal
 t = 0:0.001:1;
-f = 5;
-x = sin(2*pi*f*t);
+x = sin(2*pi*5*t);
 
-% Bit settings
-bits = [2, 4, 8];
+% Bit resolutions
+bits = [2 4 8];
 
-x_min = -1;
-x_max = 1;
-
-figure('Color','w','Position',[100 100 900 700]);
+figure;
 
 for i = 1:length(bits)
-    
-    B = bits(i);
-    L = 2^B;   % number of levels
-    
-    % Step size
-    Delta = (x_max - x_min)/(L-1);
-    
-    % Quantization
-    xq = Delta * round(x/Delta);
-    
-    % Error
-    e = x - xq;
-    MSE = mean(e.^2);
-    
-    % Plot original vs quantized
-    subplot(3,1,i);
-    plot(t,x,'b','LineWidth',1.2); hold on;
-    stairs(t,xq,'r','LineWidth',1.2);
-    grid on;
-    
-    title([num2str(B),'-bit Quantization | MSE = ', num2str(MSE)]);
-    legend('Original','Quantized');
-    xlabel('Time'); ylabel('Amplitude');
-end
 
-sgtitle('Effect of Bit Resolution on Signal Quality','FontWeight','bold');
+    b = bits(i);
+
+    % Number of levels
+    L = 2^b;
+
+    % Step size
+    delta = 2/L;
+
+    % Quantization
+    xq = round(x/delta)*delta;
+
+    subplot(3,1,i)
+
+    plot(t,x,'b')
+    hold on
+    stairs(t,xq,'r')
+
+    title([num2str(b) ' Bit Quantization'])
+    legend('Original','Quantized')
+    grid on
+
+end

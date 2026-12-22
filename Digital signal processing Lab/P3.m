@@ -1,44 +1,48 @@
+%{
+Problem 3: Even and Odd Decomposition
+Take any discrete signal and:
+    •   Decompose into even and odd components
+    •   Verify: x[n]=xe[n]+xo[n]
+%}
+
 clc;
 clear;
 close all;
 
 % Original signal
-x = [1 2 3 4];
-n = 0:length(x)-1;
+n = -2:2;
+x = [1 2 3 4 5];
 
-% Time reversal (x[-n])
+% Reverse the signal
 x_rev = fliplr(x);
 
 % Even component
-x_even = (x + x_rev) / 2;
+xe = (x + x_rev)/2;
 
 % Odd component
-x_odd = (x - x_rev) / 2;
+xo = (x - x_rev)/2;
 
 % Verification
-x_reconstructed = x_even + x_odd;
+x_check = xe + xo;
 
-% ---------------- Plot ----------------
-figure('Color','w','Position',[10 0 1000 900]);
+figure;
 
-subplot(4,1,1);
-stem(n,x,'filled','LineWidth',1.3);
-title('Original Signal x[n]');
-grid on;
+subplot(4,1,1)
+stem(n,x,'filled')
+title('Original Signal')
+grid on
 
-subplot(4,1,2);
-stem(n,x_even,'filled','LineWidth',1.3);
-title('Even Component x_e[n]');
-grid on;
+subplot(4,1,2)
+stem(n,xe,'filled')
+title('Even Component')
+grid on
 
-subplot(4,1,3);
-stem(n,x_odd,'filled','LineWidth',1.3);
-title('Odd Component x_o[n]');
-grid on;
+subplot(4,1,3)
+stem(n,xo,'filled')
+title('Odd Component')
+grid on
 
-subplot(4,1,4);
-stem(n,x_reconstructed,'filled','LineWidth',1.3);
-title('Reconstructed x_e[n] + x_o[n]');
-grid on;
-
-sgtitle('Even and Odd Decomposition','FontWeight','bold');
+subplot(4,1,4)
+stem(n,x_check,'filled')
+title('Verification: xe + xo')
+grid on

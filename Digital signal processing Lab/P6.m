@@ -1,40 +1,38 @@
+%{
+Problem 6: Reconstruction
+    •   Sample a signal
+    •   Reconstruct using interpolation (interp1)
+    •   Compare original vs reconstructed.
+%}
+
 clc;
 clear;
 close all;
 
-% Original "continuous" signal 
-t = 0:0.001:1;           % fine time axis
+% Original continuous signal
 f = 5;
+t = 0:0.001:1;
 x = sin(2*pi*f*t);
 
-% Sampling 
-fs = 12;                 % sampling frequency
-ts = 0:1/fs:1;           % sampled time
-xs = sin(2*pi*f*ts);     % sampled signal
+% Sampling
+Fs = 20;
+ts = 0:1/Fs:1;
+xs = sin(2*pi*f*ts);
 
-% Reconstruction 
-t_recon = t;  % same as original time axis
+% Reconstruction using interpolation
+xr = interp1(ts, xs, t, 'spline');
 
-x_recon = interp1(ts, xs, t_recon, 'spline');
+figure;
 
-% Plot 
-figure('Color','w','Position',[100 100 800 600]);
+plot(t, x, 'b', 'LineWidth', 1.5)
+hold on
 
-subplot(3,1,1);
-plot(t,x,'LineWidth',1.2);
-title('Original Continuous Signal');
-grid on;
+stem(ts, xs, 'r', 'filled')
 
-subplot(3,1,2);
-stem(ts,xs,'filled','LineWidth',1.2);
-title('Sampled Signal');
-grid on;
+plot(t, xr, 'g--', 'LineWidth', 1.5)
 
-subplot(3,1,3);
-plot(t,x,'b','LineWidth',1.2); hold on;
-plot(t_recon,x_recon,'g--','LineWidth',1.2);
-title('Reconstructed Signal (Interpolation)');
-legend('Original','Reconstructed');
-grid on;
-
-sgtitle('Signal Reconstruction using interp1','FontWeight','bold');
+legend('Original Signal', 'Sampled Signal', 'Reconstructed Signal')
+title('Signal Reconstruction using interp1')
+xlabel('Time (s)')
+ylabel('Amplitude')
+grid on

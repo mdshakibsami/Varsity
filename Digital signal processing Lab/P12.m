@@ -1,42 +1,31 @@
+%{
+Problem 12: Short-Time Fourier Transform (STFT)
+    •   Apply spectrogram() on:
+        o Stationary signal
+        o Non-stationary signal
+    •   Interpret time-frequency behavior
+%}
+
 clc;
 clear;
 close all;
 
-% Parameters
-fs = 1000;                 % Sampling frequency
-t = 0:1/fs:1;              % Time vector
+Fs = 1000;
+t = 0:1/Fs:2;
 
-%  Stationary Signal 
-x1 = sin(2*pi*50*t);       % Constant frequency (50 Hz)
+% Stationary signal (constant frequency)
+x1 = sin(2*pi*50*t);
 
-% Non-Stationary Signal
-x2 = sin(2*pi*50*t);       % First part (50 Hz)
+% Non-stationary signal (frequency changes at t = 1 s)
+x2 = sin(2*pi*50*t);        % First, 50 Hz everywhere
+x2(t >= 1) = sin(2*pi*150*t(t >= 1));   % Change to 150 Hz after 1 s
 
-% Add second frequency after 0.5 sec
-x2(t >= 0.5) = x2(t >= 0.5) + sin(2*pi*120*t(t >= 0.5));
+figure;
 
-% Plot Time Signals
-figure('Color','w','Position',[100 100 900 700]);
+subplot(2,1,1)
+spectrogram(x1,128,120,128,Fs,'yaxis')
+title('STFT of Stationary Signal')
 
-subplot(2,2,1);
-plot(t, x1, 'LineWidth',1.2);
-title('Stationary Signal (Time Domain)');
-xlabel('Time (s)'); ylabel('Amplitude');
-grid on;
-
-subplot(2,2,2);
-plot(t, x2, 'LineWidth',1.2);
-title('Non-Stationary Signal (Time Domain)');
-xlabel('Time (s)'); ylabel('Amplitude');
-grid on;
-
-% STFT / Spectrogram
-subplot(2,2,3);
-spectrogram(x1, 128, 120, 128, fs, 'yaxis');
-title('Spectrogram (Stationary Signal)');
-
-subplot(2,2,4);
-spectrogram(x2, 128, 120, 128, fs, 'yaxis');
-title('Spectrogram (Non-Stationary Signal)');
-
-sgtitle('Short-Time Fourier Transform (STFT Analysis)','FontWeight','bold');
+subplot(2,1,2)
+spectrogram(x2,128,120,128,Fs,'yaxis')
+title('STFT of Non-Stationary Signal')

@@ -1,37 +1,39 @@
+%{
+Problem 7: Uniform Quantizer
+    •   Implement a uniform quantizer
+    •   Quantize a sine wave
+    •   Plot input vs quantized output
+%}
+
 clc;
 clear;
 close all;
 
-% Original signal 
+% Original signal
 t = 0:0.001:1;
-f = 5;
-x = sin(2*pi*f*t);
+x = sin(2*pi*5*t);
 
-% Quantizer setup
-L = 6;                         % number of levels
-x_min = -1;
-x_max = 1;
+% Number of quantization levels
+L = 8;
 
-Delta = (x_max - x_min) / (L-1);   % step size
+% Step size
+delta = 2/L;
 
-% Quantization 
-xq = Delta * round(x / Delta);
+% Quantization
+xq = round(x/delta)*delta;
 
-% Plot 
-figure('Color','w','Position',[100 100 800 600]);
+figure;
 
-subplot(2,1,1);
-plot(t,x,'LineWidth',1.5);
-title('Original Signal (Sine Wave)');
-xlabel('Time'); ylabel('Amplitude');
-grid on;
+subplot(2,1,1)
+plot(t,x,'b','LineWidth',1.5)
+title('Original Signal')
+xlabel('Time')
+ylabel('Amplitude')
+grid on
 
-subplot(2,1,2);
-plot(t,x,'b','LineWidth',1.2); hold on;
-stairs(t,xq,'r','LineWidth',1.5);
-title('Quantized Signal (Uniform Quantizer)');
-xlabel('Time'); ylabel('Amplitude');
-legend('Original','Quantized');
-grid on;
-
-sgtitle('Uniform Quantization','FontWeight','bold');
+subplot(2,1,2)
+stairs(t,xq,'r','LineWidth',1.5)
+title('Quantized Signal')
+xlabel('Time')
+ylabel('Amplitude')
+grid on

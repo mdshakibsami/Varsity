@@ -1,0 +1,14 @@
+(with-open-file (s "list.lisp")
+(loop for form = (read s nil nil)
+while form 
+do (print(eval form))))
+
+(with-open-file (s "PutProp.lisp")
+  (loop for form = (read s nil nil)
+        while form
+        do (eval form)))
+		
+(with-open-file (s "PutProp.lisp")
+  (loop for form = (read s nil nil)
+        while form
+        do (print( eval form))))

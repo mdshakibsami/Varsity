@@ -1,58 +1,68 @@
+%{
+Problem 1: Basic Signal Generation
+Generate and plot the following signals:
+    •   Unit step u[n]
+    •   Unit impulse δ[n]
+    •   Ramp signal
+    •   Sine wave
+    •   Cosine wave
+Plot them in separate subplots and explain differences.
+%}
+
 clc;
 clear;
 close all;
 
+% Sample index
 n = -10:10;
 
-% Signals
-u = n >= 0;                 % Unit step
-d = n == 0;                 % Unit impulse
-r = n .* (n >= 0);          % Ramp signal
+% Unit Step
+u = double(n >= 0);
 
-x_sin = sin(0.3*pi*n);      % Sine wave
-x_cos = cos(0.5*pi*n);      % Cosine wave
+% Unit Impulse
+delta = double(n == 0);
 
-figure('Color','w','Position',[10 5 1000 800]);
+% Ramp
+r = n .* u;
 
-% ---------------- Unit Step ----------------
-subplot(5,1,1);
-stem(n,u,'filled','LineWidth',1.3);
-title('Unit Step Signal u[n]','FontWeight','bold');
-xlabel('n'); ylabel('Amplitude');
-grid on;
-ylim([-1.8 1.8]);
+% Sine and Cosine
+f = 0.1;               % normalized frequency
+s = sin(2*pi*f*n);
+c = cos(2*pi*f*n);
 
-% ---------------- Impulse ----------------
-subplot(5,1,2);
-stem(n,d,'filled','LineWidth',1.3);
-title('Unit Impulse \delta[n]','FontWeight','bold');
-xlabel('n'); ylabel('Amplitude');
-grid on;
-ylim([-1.8 1.8]);
+figure;
 
-% ---------------- Ramp ----------------
-subplot(5,1,3);
-stem(n,r,'filled','LineWidth',1.3);
-title('Ramp Signal r[n]','FontWeight','bold');
-xlabel('n'); ylabel('Amplitude');
-grid on;
+subplot(5,1,1)
+stem(n,u,'filled')
+title('Unit Step Signal')
+xlabel('n')
+ylabel('u[n]')
+grid on
 
+subplot(5,1,2)
+stem(n,delta,'filled')
+title('Unit Impulse Signal')
+xlabel('n')
+ylabel('\delta[n]')
+grid on
 
-% ---------------- Sine ----------------
-subplot(5,1,4);
-stem(n,x_sin,'filled','LineWidth',1.3);
-title('Sine Signal x[n] = sin(0.3\pin)','FontWeight','bold');
-xlabel('n'); ylabel('Amplitude');
-grid on;
-ylim([-1.8 1.8]);
+subplot(5,1,3)
+stem(n,r,'filled')
+title('Ramp Signal')
+xlabel('n')
+ylabel('r[n]')
+grid on
 
-% ---------------- Cosine ----------------
-subplot(5,1,5);
-stem(n,x_cos,'filled','LineWidth',1.3);
-title('Cosine Signal x[n] = cos(0.5\pin)','FontWeight','bold');
-xlabel('n'); ylabel('Amplitude');
-grid on;
-ylim([-1.8 1.8]);
+subplot(5,1,4)
+stem(n,s,'filled')
+title('Sine Wave')
+xlabel('n')
+ylabel('Amplitude')
+grid on
 
-% Overall title
-sgtitle('Basic Discrete-Time Signals','FontSize',14,'FontWeight','bold');
+subplot(5,1,5)
+stem(n,c,'filled')
+title('Cosine Wave')
+xlabel('n')
+ylabel('Amplitude')
+grid on
